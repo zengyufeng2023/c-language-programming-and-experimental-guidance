@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <string.h>
+int n;//全局变量
+struct student//结构体类型
+{
+   char num[10];
+   char name[10];
+   float math;
+   float chinese;
+   float english;
+};
+void input(struct student *p)//基本信息输入
+{
+    scanf("%s%s%f%f%f",(*p).num,p->name,&p->math,&p->chinese,&p->english);
+}
+void output(struct student *p)// 基本信息输出
+{
+    printf("%-8s%-8s%-8.0f%-8.0f%-8.0f\n",p->num,p->name ,p->math,p->chinese,p->english);
+
+}
+void show(struct student *stu)
+{
+    int i;
+    printf("\n\n所有学生的相关信息有：\n");
+    printf("*************************************\n");
+    printf("%-8s%-8s%-8s%-8s%-8s\n","学号","姓名","数学","语文","英语");
+    for(i=0;i<n;i++)
+        output(&stu[i]);
+    printf("\n*************************************\n\n");
+    printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+}
+int find(struct student *a)
+{
+   char d_num[10];
+   int i;
+   getchar();
+    printf("~~~~~~~~~~~~~查找学生信息~~~~~~~~~~~~~~\n");
+   printf("请输入要查找的同学的学号：");
+   gets(d_num);
+   for(i=0;i<n;i++)
+   if(strcmp(d_num,a[i].num)==0)//查找d_num是否和学生数组中的学号匹配
+
+
+       return 1;
+}
+
+
+
+void main()
+{
+   struct student stu[50];//定义结构体变量stu,用来保存学生信息
+   int i;
+   printf("请输入学生个数：");
+   scanf("%d",&n);//从健盘上输入初始人数
+   for(i=0;i<n;i++)
+     {
+       printf("请输入第%d学生的相关信息:(学号、姓名、数语英）\n",i+1);
+       input(&stu[i]);//stu+i===>&stu[i]
+     }
+    show(stu);//显示所有学生信息.
+    find(stu);
+    if(find(stu)==1)
+    {
+    printf("%-8s%-8s%-8s%-8s%-8s\n","学号","姓名","数学","语文","英语");
+     printf("%-8s%-8s%-8.0f%-8.0f%-8.0f\n",stu[i].num,stu[i].name,stu[i].math,stu[i].chinese,stu[i].english);
+
+}
+
+  else printf("\n找不到该同学相关信息");
+  printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+}

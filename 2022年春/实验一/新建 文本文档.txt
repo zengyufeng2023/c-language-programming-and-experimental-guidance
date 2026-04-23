@@ -1,0 +1,103 @@
+12-3（2）
+void sort(int a[],int n)//对n个数进行排序，选择排序法
+{
+    int i,j,t;
+    //冒泡排序
+    for(i=0;i<n-1;i++)
+    for(j=0;j<n-1-i;j++)
+    if(a[j]>a[j+1])
+    {
+       t=a[j];a[j]=a[j+1];a[j+1]=t;
+    }
+}
+void main()
+{
+    int a[3],i,j,t;
+    for(i=0;i<3;i++)
+    scanf("%d",&a[i]);
+    //函数调用，函数名（实参）
+    sort(a,3);//
+    for(i=0;i<3;i++)
+    printf("%4d",a[i]);
+    printf("\n");
+}
+//211603020107 曾玉凤
+------------------------------------------------
+12-2
+int max(int x,int y);
+main()
+{
+   int a,b,c;
+   scanf("%d%d",&a,&b);
+   c=max(a,b);
+   printf("a=%d b=%d max=%d\n",a,b,c);
+}
+int max(int x,int y)
+{
+   int z;
+   if(x>y)z=x;
+   else z=y;
+   return (z);
+}
+----------------------------------------
+12-3（3）
+int gcd(int n,int m)
+{
+   int t,r;
+   if(n<m)
+   {
+       t=n;n=m;m=t;
+   }
+   while(m!=0)//  
+ {
+       r=n%m;
+       n=m;
+       m=r;
+   }
+   return n;
+}
+int lcm(int n,int m)
+{
+    int p;
+    p=n*m;
+    return p/gcd(n,m);
+}
+void main()
+{
+    int n,m,a,b;
+    printf("请输入两个正整数n,m:");
+    scanf("%d%d",&n,&m);
+    a=gcd(n,m);
+    b=lcm(n,m);
+    printf("它们的最大公约数是%d\n",a);
+    printf("它们的最小公倍数是%d\n",b);
+
+}
+-----------------------------------------
+12-3（1）
+#include <stdio.h>
+int prime(int a,int i)
+{
+    for(i=2;i<a;i++)
+    {
+      if(a%i==0)
+      return 1;
+    }
+   {
+     if(i>=a)
+     return 0;
+    }
+
+
+}
+void main()
+{
+    int a,i,c;
+    scanf("%d",&a);
+    c=prime(a,i);
+    if(c==1)
+    printf("a is not a prime number");
+    if(c==0)
+    printf("a is a prime number!");
+}
+

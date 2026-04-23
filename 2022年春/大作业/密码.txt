@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include<math.h>
+#include <string.h>
+void main()
+{
+  char pass[10],user[20];
+  int i,j;
+  for(i=0;i<3;i++)
+    {
+    printf("请输入用户名:\n");
+    gets(user);
+     printf("请输入密码：\n");
+     j=0;
+     while((pass[j]=getch())!='\r')
+      {
+         printf("*");
+         j++;
+       }
+      pass[j]='\0';
+      printf("\n");
+      if((strcmp(user,"zengyufeng")==0)&&(strcmp(pass,"123456")==0))
+        {
+             printf("登录成功!\n");break;
+        }
+      else
+       {
+          printf("密码或用户名输入错误!\n");
+        }
+    }
+       if(i==3)
+        {
+          printf("登录失败，程序退出。\n");
+          system("pause");
+
+        }
+}

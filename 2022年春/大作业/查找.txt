@@ -1,0 +1,40 @@
+#include<stdio.h>
+#include<string.h>
+int n;
+struct student{
+	char num[20];//学号11位数字
+	char name[10];//姓名
+	float math,chinese,english;
+
+};
+void main(){
+	struct student stu[50];
+	int n;
+	scanf("%d",&n);
+	int i;
+	for(i=0;i<n;i++){
+		scanf("%s%s%f%f%f ",stu[i].num,stu[i].name,&stu[i].math,
+		&stu[i].chinese,&stu[i].english);
+	}
+	find(stu);
+
+}
+void find(struct student *a)
+{
+char name[10];
+	int r=0,i;
+	getchar();
+	gets(name);
+	for(i=0;i<n;i++)
+        {
+	   if(strcmp(name,a[i].name)==0)
+		{
+printf("学号：%s\n姓名%4s\n数学：%2.0f\n语文：%2.0f\n英语：%2.0f\n",a[i].num,a[i].name,a[i].math,a[i].chinese,a[i].english);
+			  r=1;
+		     }
+	  }
+          if(r==0)
+           {
+		  printf("Not Found!");
+	     }
+}

@@ -1,0 +1,178 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <windows.h>
+int n;//全局变量
+char c;//全局开关变量
+struct tongxun //结构体类型
+{
+   char name[10];
+   char phone[12];
+   char fenzu[8]
+};
+void main()
+{
+   struct tongxun tong[50];//定义结构体变量tong,用来保存联系人信息
+   int ch;
+   while(1)
+   {
+       system("cls");
+       printf("\t\t\t\t\t****************************************\n");
+       printf("\t\t\t\t\t*             1--添加信息              *\n");
+       printf("\t\t\t\t\t*             2--信息查询              *\n");
+       printf("\t\t\t\t\t*             3--删除记录              *\n");
+       printf("\t\t\t\t\t*             4--信息修改              *\n");
+       printf("\t\t\t\t\t*             5--信息浏览              *\n");
+       printf("\t\t\t\t\t*             0--退出                  *\n");
+       printf("\t\t\t\t\t****************************************\n");
+      printf("请输入你的选择：");
+      scanf("%d",&ch);
+      switch(ch)
+       {
+        case 1: insert(tong+n);system("pause");break;
+
+        case 2: find(tong);system("pause");break;
+
+        case 3: printf("\n~~~~~~~~~~~~~删除学生信息~~~~~~~~~~~~~~\n\n");
+           if(del(tong)==1)
+            {
+               printf("删除成功! \n");
+             }
+          else printf("\n找不到该联系人相关信息");system("pause");break;
+
+       case 4: modify(tong);system("pause");break;
+
+       case 5: show(tong);system("pause");break;
+
+       case 0: exit(1);
+       default:printf("请输入有效数字！");
+     }
+   }
+}
+void input(struct tongxun *p)//基本信息输入
+{
+    scanf("%s%s%s",(*p).name,p->phone,p->fenzu);
+
+}
+void output(struct tongxun *p)// 基本信息输出
+{
+    printf("*   %-8s  %-12s  %-8s   *\n",p->name,p->phone,p->fenzu);
+}
+void show(struct tongxun *tong)
+{
+    int i;
+    printf("所有联系人的相关信息有：\n");
+    printf("****************************************\n");
+        printf("*   %-8s   %-12s  %-8s   *\n","姓名","联系方式","分组");
+    for(i=0;i<n;i++)
+        output(&tong[i]);
+    printf("****************************************\n");
+}
+//增加
+void insert(struct tongxun *p)//在数组尾部插入信息，实际就是对第n个数组元素的成员分别赋值
+{
+    printf("\n~~~~~~~~~~~~~增加学生信息~~~~~~~~~~~~~~\n\n");
+    printf("请输入新联系人的相关信息:\n");
+    while(1)
+    {
+     fflush(stdin);
+     printf("请输入新联系人的姓名:");
+     gets((p+n)->name);
+     printf("请输入新联系人的联系方式:");
+     gets((p+n)->phone);
+     printf("请输入新联系人的分组:");
+     scanf("%s",&(p+n)->fenzu);
+     n++;//人数+1
+     printf("增加成功！\n");
+     printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+     getchar();
+     c=getchar();
+     if(c=='Y'||c=='y')continue;
+     else if(c=='N'||c=='n')break;
+    }
+ }
+//删除
+int del(struct tongxun *a)
+{
+   char d_name[10];
+   int i,j,r=0;//r是返回值，默认值是0，i是查找的循环变量，j是删除的循环变量
+   while(1)
+   {
+      getchar();
+      printf("请输入要删除的联系人的姓名：");
+      gets(d_name);
+      for(i=0;i<n;i++)
+      if(strcmp(d_name,a[i].name)==0)//查找d_name是否和学生数组中的学号匹配
+        {
+         for(j=i;j<n;j++)a[j]=a[j+1];//从第i+1个元素开始到最后一个，每个元素前移一位
+         n=n-1;//元素个数减1
+         r=1;
+         i--;
+        }
+    return r;//返回r
+    printf("\n是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+    c=getchar();
+    if(c=='Y'||c=='y')continue;
+    else if(c=='N'||c=='n')break;
+   }
+}
+//修改,实际就是用新内容覆盖旧内容
+void modify(struct tongxun *a)//根据姓名修改学生信息.
+{
+  char name[10];//用来保存从键盘上输入的名字,
+  int i;
+  printf("\n~~~~~~~~~~~~~修改学生信息~~~~~~~~~~~~~~\n\n");
+  while(1)
+    {
+      fflush(stdin);//清空缓存
+      printf("请输入要修改的联系人的姓名:");
+      gets(name);
+      for(i=0;i<n;i++)
+      if(strcmp(name,a[i].name)==0)//查找nane是否和学生数组中的姓名匹配
+        {
+          printf("请输入新的姓名:");
+          gets(a[i].name);
+          printf("请输入新的联系方式:");
+          gets(a[i].phone);
+          printf("请输入新的分组:");
+          scanf("%f",&a[i].fenzu);
+          printf("修改成功!\n\n");
+          break;
+        }
+      if(i==n)
+      printf("找不到该联系人!\n");
+      printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+      getchar();
+      c=getchar();
+      if(c=='Y'||c=='y')continue;
+      else if(c=='N'||c=='n')break;
+   }
+}
+//查找
+void find(struct tongxun *a)
+{
+  char name[10];
+  int r=0,i;
+  printf("\n~~~~~~~~~~~~~查找学生信息~~~~~~~~~~~~~~\n\n");
+  while(1)
+    {
+	  fflush(stdin);
+	  printf("请输入要查找学生的姓名：");
+	  gets(name);
+	  for(i=0;i<n;i++)
+        {
+		   if(strcmp(name,a[i].name)==0)
+		     {
+              printf("已找到，相关信息为：\n");
+			  printf("学号：%s\n姓名：%s\n联系方式：%s\n",a[i].name,a[i].phone,a[i].fenzu);
+			  r=1;
+		    }
+	    }
+     if(r==0)printf("Not Found!\n");
+     printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+     c=getchar();
+     if(c=='Y'||c=='y')continue;
+     else if(c=='N'||c=='n')break;
+	}
+}
+//211603020107 曾玉凤

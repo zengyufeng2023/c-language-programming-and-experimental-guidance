@@ -1,0 +1,88 @@
+17-3（1）
+int main()
+{
+    void sort(int x[],int n);
+    int i,*p,a[10];
+    p=a;       //指针变量P指向a[0]
+    printf("输入十个数:");
+    for(i=0;i<10;i++)
+        scanf("%d",p++);
+    p=a;        //指针变量P重新指向a[0]    用指针变量作实参，必须先指向一个对象
+    sort(p,10);
+    for(p=a,i=0;i<10;i++)
+    {
+        printf("%3d",*p);
+        p++;
+    }
+        return 0;
+}
+void sort (int *x,int n)
+{
+    int i,j,k,t;
+    for(i=0;i<n;i++)
+    {
+        k=i;
+        for(j=i+1;j<n;j++)
+            if(*(x+j)>*(x+k))
+            k=j;
+        if(k!=i)
+        {
+            t=*(x+i);
+            *(x+i)=*(x+k);
+            *(x+k)=t;
+        }
+    }
+}
+---------------------------------------------
+17-2
+ void fun2(int *x,int *y)
+{
+    int t;
+    t=*x;*x=*y;*y=t;
+}
+void fun1(int *pa,int *pb,int *pc)
+{
+    if(*pc>*pb) fun2(pc,pc);
+    if(*pa<*pc) fun2(pa,pc);
+    if(*pa<*pb) fun2(pa,pb);
+}
+void main()
+{
+    int a,b,c;
+    printf("请输入三个数：");
+    scanf("%d%d%d",&a,&b,&c);
+     fun1(&a,&b,&c);
+    printf("%2d%2d%2d",a,b,c);
+}
+-----------------------------
+15-3(2)
+void main()
+{
+ int a[10],*p,b[3],*q;//p是作为移动指针
+ for(p=a;p<a+10;p++)
+    scanf("%d",p);
+ //移走后三位元素
+ for(p=a+7,q=b;p<a+10;p++,q++)*q=*p;
+ //从倒数第四个元素开始—直到第一个，每个后移三位
+ for(p=a+6;p>=a;p--)*(p+3)=*p;
+ //把移走的三个元素放到空出来的前三位
+ for(q=b,p=a;q<=b+2;p++,q++)*p=*q;
+
+ for(p=a;p<=a+9;p++)
+    printf("%3d",*p);
+}
+-----------------------
+17-3(1)
+int main()
+{
+    char s[20];
+    char *p;
+    printf("请输入一个字符串:\n");
+    //scanf("%s",s);不能读入空格
+    gets(s);
+    p = s;
+    while(*p!='\0')
+    p++;
+    printf("字符串的长度为：%d\n",p-s);
+    return 0;
+}

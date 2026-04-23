@@ -1,0 +1,70 @@
+19-2
+#define  N  100
+struct  communication
+{
+   char name[20];
+   char address[80];
+   long int post_code;
+}commun[N];
+main()
+{
+    int i;
+    for(i=0;i<3;i++)
+  {
+      printf("Set %d communication record\n",i+1);
+      set_record(commun+i);
+  }printf("\n");
+   for(i=0;i<3;i++)
+    {
+       printf("Print %d communication record\n",i+1);
+       print_record(commun+i);
+    }
+}
+set_record(struct communication *p)
+{
+
+    scanf("%s%s%ld",p->name,p->address,&p->post_code);
+}
+print_record (struct communication *p)
+{
+    printf("Name: %s\n",p->name);
+    printf("Address: %s\n",p->address);
+    printf("Post_code: %ld\n",p->post_code);
+}
+---------------------------------
+19-3
+#include <stdio.h>
+#include <stdlib.h>
+struct student//结构体类型
+{
+    char num[10];
+    char name[10];
+    float score[3];
+};
+void main()
+{
+    struct student stu[3];//定义结构体变量stu
+    int i;
+    for(i=0;i<3;i++)
+    {
+        printf("请输入第%d位学生的相关信息:(学号，姓名，语数英)\n",i+1);
+        input(stu+i);
+    }
+   for(i=0;i<3;i++)
+   {
+        printf("第%d位学生的相关信息有:\n",i+1);
+        output(stu+i);
+   }
+}
+//输入输出分别用一个函数实现
+void input(struct student *p)
+{
+ scanf("%s%s%f%f%f",p->num,p->name,&p->score[0],&p->score[1],&p->score[2]);
+}printf("\n");
+void output(struct student *p)
+{
+  printf("学号:%s\n姓名:%s\n",p->num,p->name);
+  printf("语文：%.0f\n",p->score[0]);
+  printf("数学：%.0f\n",p->score[1]);
+  printf("英语:%.0f\n",p->score[2]);
+}

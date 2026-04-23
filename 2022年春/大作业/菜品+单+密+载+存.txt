@@ -1,0 +1,280 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <windows.h>
+#include <conio.h>
+#define LEN 10 //进度条长度
+int n;//全局变量
+char c;//全局开关变量
+struct menu //结构体类型
+{
+   char name[10];
+   float price;
+   float weight;
+};
+int password()
+{
+  char pass[10],user[20];
+  int i,j,b=1;//i表示用户可以输入的次数，b为返回值
+  for(i=0;i<3;i++)
+    {
+    printf("请输入用户名:\n");
+    gets(user);
+     printf("请输入密码：\n");
+     j=0;//j用来表示数组下标的移动
+     while((pass[j]=getch())!='\r')//
+      {
+         printf("*");
+         j++;
+       }
+      pass[j]='\0';
+      printf("\n");//当密码为回车时，自动换行
+      if((strcmp(user,"zengyufeng")==0)&&(strcmp(pass,"123456")==0))
+        {
+           printf("登录成功!\n");break;
+        }
+      else
+        {
+             printf("密码或用户名输入错误，请重新输入：\n");
+        }
+    }
+       if(i==3)//输入三次密码或用户名都不正确
+        {
+          printf("登录失败，程序退出。\n");
+          system("pause");//退出系统
+          b=0;
+        }
+  return b;
+}
+int load()
+{
+    float p; //进度条刻度
+    float progLen; //程序总耗时
+    int i,j,t;
+    progLen = 15.0;
+    for (i=1;i<=progLen;i++)
+        {
+        system ("cls");
+        p = (i/progLen)*LEN; //计算程序当前进度之于进度条的比例
+        //将进度条打印在中间
+        for(t=0;t<11;t++)
+        printf("\n");
+        printf("\t\t\t\t\t");
+        for (j=1; j<=(int)(p+0.5); j++) //打印已执行刻度
+            printf ("■");
+        for (j=1; j<=LEN-(int)(p+0.5); j++) //打印待执行刻度
+            printf ("□");
+        printf (" %.1f%%", (i/progLen)*100); //计算程序当前进度的百分比
+        Sleep(200);
+    }
+    printf("  加载完成！\n");
+    printf("\t\t\t\t\t");
+    system("pause");
+    return 0;
+}
+//读文件
+void readfile(struct menu *a)
+{
+FILE *fp;
+int i=0;//用来统计人数
+if((fp=fopen("菜单信息.txt","r"))==NULL)//打开文件
+{
+    printf("can not open the file! \n");
+    return ;
+}
+ while(!feof(fp))//没有读到文件尾
+    {
+        fscanf(fp,"%s\t%f\t%f \n",a[i].name, &(a+i)->price,&(a+i)->weight);//读文件
+        i++;
+    }
+  n=i;
+  fclose(fp);
+}
+//保存文件
+void savefile(struct menu *s)
+{
+    FILE*fp;
+    int i;
+    if((fp=fopen("菜单信息.txt","w"))==NULL)//扛开文件
+    {
+      printf("can not open the file! \n");exit(0);
+    }
+    for(i=0;i<n;i++)
+    fprintf(fp,"%s\t%.0f\t%.0f\n",s[i].name,s[i].price,s[i].weight);//写文件
+    fclose(fp);
+}
+void main()
+{
+   struct menu caidan[50];//定义结构体变量caidan,用来保存菜品信息
+   int ch;
+   if(password()==1)
+    {
+     load();
+     readfile(caidan);
+      while(1)
+      {
+       system("cls");
+       printf("\t\t\t\t\t*            菜品信息菜单              *\n");
+       printf("\t\t\t\t\t****************************************\n");
+       printf("\t\t\t\t\t*             1--添加信息              *\n");
+       printf("\t\t\t\t\t*             2--信息查询              *\n");
+       printf("\t\t\t\t\t*             3--删除记录              *\n");
+       printf("\t\t\t\t\t*             4--信息修改              *\n");
+       printf("\t\t\t\t\t*             5--信息浏览              *\n");
+       printf("\t\t\t\t\t*             6--信息保存              *\n");
+       printf("\t\t\t\t\t*             0--退出                  *\n");
+       printf("\t\t\t\t\t****************************************\n");
+       printf("请输入你的选择：（0-6）");
+       scanf("%d",&ch);
+       switch(ch)
+        {
+         case 1: insert(caidan);system("pause");break;
+
+         case 2: find(caidan);system("pause");break;
+
+         case 3: printf("\n~~~~~~~~~~~~~删除菜品信息~~~~~~~~~~~~~~\n\n");
+              if(del(caidan)==1)
+                {
+                   printf("删除成功! \n");
+                }
+                else printf("\n找不到该菜品相关信息");system("pause");break;
+
+        case 4: modify(caidan);system("pause");break;
+
+        case 5: show(caidan);system("pause");break;
+
+        case 6: savefile(caidan);system("pause");break;
+
+        case 0: exit(1);
+        default:printf("请输入有效数字！");
+       }
+      }
+   }
+}
+void input(struct menu *p)//基本信息输入
+{
+    scanf("%s%f%f",(*p).name,&p->price,&p->weight);
+
+}
+void output(struct menu *p)// 基本信息输出
+{
+    printf("* %-8s%-12.0f%-12.0f *\n",p->name,p->price,p->weight);
+}
+void show(struct menu *caidan)
+{
+    int i;
+    printf("所有菜品的相关信息有：\n");
+    printf("********************************************\n");
+    printf("*   %-8s%-12s%-12s   *\n","名称","单价（元）","数量（斤）");
+    for(i=0;i<n;i++)
+        output(&caidan[i]);
+    printf("********************************************\n");
+}
+//增加
+void insert(struct menu *p)//在数组尾部插入信息，实际就是对第n个数组元素的成员分别赋值
+{
+    printf("\n~~~~~~~~~~~~~增加菜品信息~~~~~~~~~~~~~~\n\n");
+    printf("请输入新菜品的相关信息:\n");
+    while(1)
+    {
+     fflush(stdin);
+     printf("请输入新菜品的名称:");
+     gets((p+n)->name);
+     printf("请输入新菜品的单价（元）:");
+     scanf("%f",&(p+n)->price);
+     printf("请输入新菜品的数量（斤）:");
+     scanf("%f",&(p+n)->weight);
+     n++;//人数+1
+     printf("增加成功！\n");
+     printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+     getchar();
+     c=getchar();
+     if(c=='Y'||c=='y')continue;
+     else if(c=='N'||c=='n')break;
+    }
+ }
+//删除
+int del(struct menu *a)
+{
+   char d_name[10];
+   int i,j,r=0;//r是返回值，默认值是0，i是查找的循环变量，j是删除的循环变量
+   while(1)
+   {
+      getchar();
+      printf("请输入要删除的菜品的名称：");
+      gets(d_name);
+      for(i=0;i<n;i++)
+      if(strcmp(d_name,a[i].name)==0)//查找d_name是否和菜单数组中的名称匹配
+        {
+         for(j=i;j<n;j++)a[j]=a[j+1];//从第i+1个元素开始到最后一个，每个元素前移一位
+         n=n-1;//元素个数减1
+         r=1;
+         i--;
+        }
+    return r;//返回r
+    printf("\n是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+    c=getchar();
+    if(c=='Y'||c=='y')continue;
+    else if(c=='N'||c=='n')break;
+   }
+}
+//修改,实际就是用新内容覆盖旧内容
+void modify(struct menu *a)//根据姓名修改菜单信息.
+{
+  char name[10];//用来保存从键盘上输入的名字,
+  int i;
+  printf("\n~~~~~~~~~~~~~修改菜品信息~~~~~~~~~~~~~~\n\n");
+  while(1)
+    {
+      fflush(stdin);//清空缓存
+      printf("请输入要修改的菜品的名称:");
+      gets(name);
+      for(i=0;i<n;i++)
+      if(strcmp(name,a[i].name)==0)//查找nane是否和菜单数组中的姓名匹配
+        {
+          printf("请输入新的菜品名称:");
+          gets(a[i].name);
+          printf("请输入新菜品的单价（元）:");
+          scanf("%f",&a[i].price);
+          printf("请输入新菜品的数量（斤）:");
+          scanf("%f",&a[i].weight);
+          printf("修改成功!\n\n");
+          break;
+        }
+      if(i==n)
+      printf("找不到该菜品!\n");
+      printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+      getchar();
+      c=getchar();
+      if(c=='Y'||c=='y')continue;
+      else if(c=='N'||c=='n')break;
+   }
+}
+//查找
+void find(struct menu *a)
+{
+  char name[10];
+  int r=0,i;
+  printf("\n~~~~~~~~~~~~~查找菜单信息~~~~~~~~~~~~~~\n\n");
+  while(1)
+    {
+	  fflush(stdin);
+	  printf("请输入要查找菜品的名称：");
+	  gets(name);
+	  for(i=0;i<n;i++)
+        {
+		   if(strcmp(name,a[i].name)==0)//名称相同则进行输出
+		     {
+              printf("已找到，相关信息为：\n");
+			  printf("菜品名称：%s\n单价：%.0f\n数量：%.0f\n",a[i].name,a[i].price,a[i].weight);
+            r=1;
+		    }
+	    }
+      if(r==0)printf("Not Found!\n");
+     printf("是否继续:是请输入'Y'或'y',否请输入'N'或'n':");
+     c=getchar();
+     if(c=='Y'||c=='y')continue;
+     else if(c=='N'||c=='n')break;
+	}
+}
+//211603020107 曾玉凤
